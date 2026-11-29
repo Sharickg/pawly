@@ -1,0 +1,268 @@
+/* Hero */
+
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 4rem 5%;
+    background-color: var(--blue);
+    color: var(--text-blue);
+}
+
+.hero-text h1 {
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.hero-text p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+.hero img {
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    object-fit: cover;
+    mask-image: radial-gradient(circle, black 65%, transparent 70%);
+    margin-left: 5.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.05);
+
+}
+
+/* Bienvenida */
+
+.bienvenida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 5%;
+    background-color: var(--green);
+    color: var(--text);
+}
+
+.bienvenida-text {
+    margin-bottom: 2rem;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--text-green);
+}
+
+.bienvenida-info {
+    display: flex;
+}
+
+.bienvenida-info img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    mask-image: radial-gradient(circle, black 65%, transparent 70%);
+    margin-right: 2.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 1.5s ease-in-out;
+}
+
+.bienvenida-info img:hover {
+    transform: rotate(360deg);
+}
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.tarjeta-contenido {
+    background-color: var(--pink);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text-pink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-contenido:hover {
+    background-color: var(--pink-dark);
+    color: var(--white);
+    transform: translateY(-5px);
+
+}
+
+.tarjeta-contenido h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta-contenido p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin: 0 auto;
+}
+
+.feature-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke-width: 1.8;
+}
+
+/* RESPONSIVE */
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    /* Hero */
+    .hero {
+        padding: 3rem 4%;
+        gap: 2rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2.7rem;
+    }
+
+    .hero-text p {
+        font-size: 1.05rem;
+    }
+
+    .hero img {
+        width: 320px;
+        height: 320px;
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+
+    /* Bienvenida */
+    .bienvenida {
+        padding: 3rem 4%;
+    }
+
+    .bienvenida-info {
+        width: 100%;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .bienvenida-info img {
+        width: 220px;
+        height: 220px;
+        margin-right: 0;
+        flex-shrink: 0;
+    }
+
+    .tarjetas {
+        flex: 1;
+        gap: 1rem;
+    }
+
+    .tarjeta-contenido {
+        padding: 1rem;
+        flex: 1 1 140px;
+    }
+
+    .tarjeta-contenido h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    /* Hero */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 6% 2.5rem;
+        gap: 1.5rem;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(2rem, 8vw, 2.7rem);
+        line-height: 1.15;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+    .hero img {
+        width: min(75vw, 290px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0;
+    }
+
+    /* Bienvenida */
+    .bienvenida {
+        padding: 3rem 5%;
+    }
+
+    .bienvenida-text {
+        margin-bottom: 2rem;
+    }
+
+    .bienvenida-text h2 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .bienvenida-text p {
+        font-size: 0.95rem;
+    }
+
+    .bienvenida-info {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .bienvenida-info img {
+        width: min(65vw, 230px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0;
+    }
+
+    .tarjetas {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .tarjeta-contenido {
+        width: 100%;
+        padding: 1.5rem 1rem;
+    }
+
+    .tarjeta-contenido h3 {
+        font-size: 1.35rem;
+    }
+
+}

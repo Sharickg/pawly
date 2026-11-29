@@ -1,0 +1,40 @@
+:root {
+    /* Primary colors */
+    --blue: #A9D8F5;
+    --green: #B9E5CB;
+    --yellow: #FFE6A6;
+    --pink: #F6C4D5;
+    --lavender: #D6C8F2;
+    --peach: #F6D3B8;
+
+    /* Strong accents */
+    --blue-dark: #579CCB;
+    --green-dark: #579B76;
+    --yellow-dark: #D6A83E;
+    --pink-dark: #D77F9D;
+    --purple-dark: #9276C7;
+    --peach-dark: #C58B62;
+
+    /* Text colors */
+    --text-blue: #40566B;
+    --text-pink: #72565A;
+    --text-green: #49665B;
+    --text-purple: #68546F;
+
+
+    /* Neutral colors */
+    --cream: #FFFCF7;
+    --cloud: #F1F2EE;
+    --white: #FFFFFF;
+    --text: #55545C;
+
+    /* UI */
+    --background: var(--cream);
+    --surface: var(--white);
+    --primary: var(--blue-dark);
+    --border: #EAE9E4;
+
+    /* Decorative */
+    --radius: 18px;
+    --shadow: 0 4px 18px rgba(70, 84, 90, 0.08);
+}
