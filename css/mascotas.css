@@ -1,0 +1,23 @@
+.hero-mascotas{
+    align-items: center;
+    padding: 4rem 5%;
+    color: var(--text);
+}
+
+.hero-texto{
+    text-align: center;
+    justify-content: center;
+    line-height: 60px;
+}
+
+.hero-texto h1{
+    font-family: 'Fredoka', sans-serif;
+    color: var(--blue-dark);
+    font-size: 3.5rem;
+}
+
+.hero-texto p{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-blue);
+    font-size: 1.2rem;
+}

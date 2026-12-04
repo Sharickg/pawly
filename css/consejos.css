@@ -1,0 +1,445 @@
+/* HERO DE CONSEJOS */
+.hero-consejos {
+    height: 70vh;
+    background-image: url('../img/fondo.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.texto-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    color: var(--white);
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 0 20px;
+}
+
+.texto-hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.texto-hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    line-height: 1.5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* CONTENEDOR PRINCIPAL DEL BENTO GRID */
+.tarjetas-consejos {
+    max-width: 1280px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(170px, auto);
+    gap: 18px;
+}
+
+/* ESTILOS GENERALES DE TARJETAS */
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    padding: 16px;
+    min-width: 0;
+}
+
+
+/* TARJETA HIGIENE */
+.card-higiene {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-color: var(--yellow);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card-higiene img {
+    width: 48%;
+    max-width: 440px;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-content1 {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    flex: 1;
+    color: var(--text-yellow);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.card-content1 span {
+    align-self: flex-start;
+    width: fit-content;
+    color: var(--text-green);
+    background-color: var(--green);
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.card-content1 h1 {
+    line-height: 1.15;
+    margin: 0 0 12px 0;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.card-content1 p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.card-content1 button {
+    margin-top: 18px;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    background-color: var(--pink);
+    border: 1px solid var(--pink-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+}
+
+/* TARJETAS PEQUEÑAS HORIZONTALES */
+.card-alimentacion,
+.card-juegos,
+.card-salud,
+.card-descanso {
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.card-alimentacion {background-color: var(--green);}
+.card-juegos {background-color: var(--lavender);}
+.card-salud {background-color: var(--blue);}
+.card-descanso {background-color: var(--peach);}
+
+.card-alimentacion img,
+.card-juegos img,
+.card-salud img,
+.card-descanso img {
+    width: 42%;
+    max-width: 170px;
+    height: 130px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-content2,
+.card-content3,
+.card-content4,
+.card-content5 {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    flex: 1;
+}
+
+.card-content2 {color: var(--text-green);}
+.card-content3 {color: var(--text-purple);}
+.card-content4 {color: var(--text-blue);}
+.card-content5 {color: var(--text-peach);}
+
+.card-content2 h2,
+.card-content3 h2,
+.card-content4 h2,
+.card-content5 h2 {
+    line-height: 1.2;
+    font-size: 1.25rem;
+    margin: 0 0 6px 0;
+    font-family: 'Fredoka', sans-serif;
+    overflow-wrap: break-word;
+}
+
+.card-content2 p,
+.card-content3 p,
+.card-content4 p,
+.card-content5 p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+/* TARJETA DATO RÁPIDO */
+.tarjeta-dato-rapido {
+    background-color: var(--surface);
+    border: 2px dashed var(--purple-dark);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.badge-dato {
+    align-self: flex-start;
+    background-color: var(--lavender);
+    color: var(--purple-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+}
+
+.tarjeta-dato-rapido h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.tarjeta-dato-rapido p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* TARJETA BANNER ROSA */
+.banner-consejos {
+    grid-column: 1 / -1;
+    background-color: var(--pink);
+    border-radius: var(--radius);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.banner-texto {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-pink);
+    min-width: 0;
+    flex: 1;
+}
+
+.banner-texto > div {
+    min-width: 0;
+}
+
+.badge-rosa {
+    background-color: var(--white);
+    color: var(--pink-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.banner-texto h3 {
+    margin: 0 0 0.2rem 0;
+    font-size: 1.15rem;
+    font-family: 'Fredoka', sans-serif;
+    overflow-wrap: break-word;
+}
+
+.banner-texto p {
+    margin: 0;
+    font-size: 0.92rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-wrap: break-word;
+}
+
+.btn-rosa {
+    background-color: var(--pink-dark);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-rosa:hover {
+    background-color: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .tarjetas-consejos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-higiene {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-consejos {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem;
+    }
+
+    .banner-texto {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .texto-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .tarjetas-consejos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-higiene,
+    .card-alimentacion,
+    .card-juegos,
+    .card-salud,
+    .card-descanso {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-higiene img,
+    .card-alimentacion img,
+    .card-juegos img,
+    .card-salud img,
+    .card-descanso img {
+        width: 100%;
+        max-width: 100%;
+        height: 180px;
+    }
+}
+
+
+
+
+/* MODAL */
+
+.modal-consejo {
+    width: min(90%, 600px);
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--white);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+}
+
+.modal-consejo::backdrop {
+    background-color: rgba(40, 40, 40, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.modal-contenido {
+    padding: 2rem;
+    position: relative;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: none;
+    background: var(--pink);
+    color: var(--text-pink);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.modal-categoria {
+    display: inline-block;
+    background-color: var(--lavender);
+    color: var(--text-purple);
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.modal-contenido h2 {
+    font-family: 'Fredoka', sans-serif;
+    margin-bottom: 1rem;
+    padding-right: 1.5rem;
+}
+
+.modal-texto {
+    line-height: 1.8;
+}
+
+/* BOTÓN LEER CONSEJO */
+
+.btn-consejo {
+    background-color: var(--pink);
+    color: var(--text-pink);
+    border: none;
+    border-radius: 50px;
+    padding: 0.65rem 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-consejo:hover {
+    background-color: var(--pink-dark);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.modal-texto {
+    line-height: 1.8;
+    white-space: pre-line;
+    font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .modal-contenido {
+        padding: 1.5rem;
+    }
+
+    .modal-contenido h2 {
+        font-size: 1.4rem;
+    }
+
+}
