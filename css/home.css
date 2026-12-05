@@ -47,14 +47,17 @@
     justify-content: center;
     text-align: center;
     padding: 4rem 5%;
-    background-color: var(--green);
     color: var(--text);
 }
 
 .bienvenida-text {
     margin-bottom: 2rem;
     font-family: 'Fredoka', sans-serif;
-    color: var(--text-green);
+}
+
+.bienvenida-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .bienvenida-info {
@@ -82,12 +85,27 @@
     flex-wrap: wrap;
 }
 
-.tarjeta-contenido {
-    background-color: var(--pink);
+.tarjeta-bienestar {
+    background-color: var(--blue);
+    color: var(--text-blue);
+}
+
+.tarjeta-organizacion {
+    background-color: var(--green);
+    color: var(--text-green);
+}
+
+.tarjeta-aprendizaje {
+    background-color: var(--peach);
+    color: var(--text-peach);
+}
+
+.tarjeta-bienestar,
+.tarjeta-organizacion,
+.tarjeta-aprendizaje {
     padding: 1.5rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    color: var(--text-pink);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -95,21 +113,32 @@
     transition: all 0.3s ease;
 }
 
-.tarjeta-contenido:hover {
-    background-color: var(--pink-dark);
+.tarjeta-bienestar:hover {
+    background-color: var(--blue-dark);
     color: var(--white);
     transform: translateY(-5px);
-
 }
 
-.tarjeta-contenido h3 {
+.tarjeta-organizacion:hover {
+    background-color: var(--green-dark);
+    color: var(--white);
+    transform: translateY(-5px);
+}
+
+.tarjeta-aprendizaje:hover {
+    background-color: var(--peach-dark);
+    color: var(--white);
+    transform: translateY(-5px);
+}
+
+.tarjetas h3 {
     font-family: 'Fredoka', sans-serif;
     font-size: 1.5rem;
     margin-top: 1rem;
     margin-bottom: 0.5rem;
 }
 
-.tarjeta-contenido p {
+.tarjetas p {
     font-size: 1rem;
     line-height: 1.4;
 }
@@ -128,6 +157,86 @@
     width: 27px;
     height: 27px;
     stroke-width: 1.8;
+}
+
+/* Como funciona */
+
+.como-funciona {
+    max-width: 1200px;
+    margin: 48px auto 64px;
+    padding: 0 24px;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.encabezado h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    margin: 0 0 8px;
+}
+
+.encabezado p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    opacity: 0.85;
+}
+
+.pasos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.paso-card {
+    background-color: var(--pink);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.paso-numero {
+    align-self: flex-start;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background-color: var(--lavender);
+    color: var(--text-lavender, var(--text));
+}
+
+.paso-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+    margin: 4px 0 0;
+    color:var(--text-pink);
+}
+
+.paso-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+
+.paso-enlace {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    color: var(--purple-dark);
+    margin-top: 6px;
+}
+
+.paso-enlace:hover {
+    text-decoration: underline;
 }
 
 /* RESPONSIVE */
@@ -179,12 +288,16 @@
         gap: 1rem;
     }
 
-    .tarjeta-contenido {
+    .tarjeta-bienestar,
+    .tarjeta-organizacion,
+    .tarjeta-aprendizaje {
         padding: 1rem;
         flex: 1 1 140px;
     }
 
-    .tarjeta-contenido h3 {
+    .tarjeta-bienestar,
+    .tarjeta-organizacion,
+    .tarjeta-aprendizaje h3 {
         font-size: 1.25rem;
     }
 }
@@ -256,13 +369,33 @@
         gap: 1rem;
     }
 
-    .tarjeta-contenido {
+    .tarjeta-bienestar,
+    .tarjeta-organizacion,
+    .tarjeta-aprendizaje {
         width: 100%;
         padding: 1.5rem 1rem;
     }
 
-    .tarjeta-contenido h3 {
+    .tarjeta-bienestar h3,
+    .tarjeta-organizacion h3,
+    .tarjeta-aprendizaje h3 {
         font-size: 1.35rem;
+    }
+
+    /* Como funciona */
+    @media (max-width: 820px) {
+        .como-funciona {
+            margin: 32px auto 48px;
+            padding: 0 16px;
+        }
+
+        .como-funciona__encabezado h2 {
+            font-size: 1.65rem;
+        }
+
+        .pasos-grid {
+            grid-template-columns: 1fr;
+        }
     }
 
 }
