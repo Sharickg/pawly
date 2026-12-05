@@ -397,38 +397,333 @@
     color: var(--text-pink);
 }
 
-/* Responsive */
+
+/* ========================================
+   RESPONSIVE - TABLETS Y PANTALLAS MEDIANAS
+======================================== */
+
 @media (max-width: 900px) {
+
+    /* Encabezado */
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1rem 4%;
+    }
+
+    .imagen img {
+        max-width: 160px;
+        height: auto;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    /* Hero */
+    .hero-mascotas {
+        padding: 3rem 5%;
+    }
+
+    .hero-texto h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+    }
+
+    .hero-texto p {
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* Resumen de mascotas */
+    .resumen-mascotas {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+        padding: 1.5rem 5%;
+    }
+
+    .card-mascotas {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    /* Sección principal */
+    .mis-mascotas {
+        padding: 2.5rem 5% 4rem;
+    }
+
     .lista-mascotas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
     }
 
-    .mis-mascotas {
-        padding-left: 5%;
-        padding-right: 5%;
+    .foto-mascota {
+        height: 200px;
     }
+
+    /* Modales */
+    .modal-mascota {
+        width: min(90%, 550px);
+        max-height: 90vh;
+    }
+
+    .modal-contenido {
+        padding: 1.8rem;
+    }
+
+    /* Perfil detallado */
+    .detalle-foto {
+        height: 210px;
+    }
+
+    /* Footer */
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        text-align: center;
+        padding: 1.5rem 5%;
+    }
+
 }
 
+
+/* ========================================
+   RESPONSIVE - CELULARES
+======================================== */
+
 @media (max-width: 600px) {
-    .lista-mascotas {
-        grid-template-columns: 1fr;
+    /* Hero */
+    .hero-mascotas {
+        padding: 2.5rem 5% 2rem;
+    }
+
+    .hero-texto h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .hero-texto p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        padding-top: 0.8rem;
+    }
+
+    /* Resumen de mascotas */
+    .resumen-mascotas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        padding: 1.2rem 5%;
+    }
+
+    .card-mascotas {
+        padding: 0.9rem 0.4rem;
+        gap: 0.3rem;
+    }
+
+    .icon-mascotas svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    #todas h3,
+    #perros h3,
+    #gatos h3,
+    #otros h3 {
+        font-size: 1.1rem;
+    }
+
+    .numero {
+        font-size: 1.3rem;
+    }
+
+    /* Sección principal */
+    .mis-mascotas {
+        padding: 2rem 5% 3rem;
     }
 
     .titulo-seccion {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 1.7rem;
+    }
+
+    .titulo-seccion p {
+        font-size: 0.85rem;
+        line-height: 1.5;
     }
 
     .btn-agregar {
         width: 100%;
         justify-content: center;
+        padding: 0.85rem;
+    }
+
+    /* Tarjetas de mascotas */
+    .lista-mascotas {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .foto-mascota {
+        height: 220px;
+    }
+
+    .info-mascota {
+        padding: 1rem;
+    }
+
+    .info-mascota h3 {
+        font-size: 1.35rem;
+    }
+
+    .info-mascota p {
+        font-size: 0.85rem;
+    }
+
+    /* Mensaje vacío */
+    .mensaje-vacio {
+        padding: 2.5rem 0.5rem;
+    }
+
+    .mensaje-vacio h3 {
+        font-size: 1.3rem;
+    }
+
+    .mensaje-vacio p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* Modal */
+    .modal-mascota {
+        width: calc(100% - 24px);
+        max-width: 550px;
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-radius: 16px;
+    }
+
+    .modal-contenido {
+        padding: 1.5rem 1.1rem;
+    }
+
+    .modal-contenido h2 {
+        font-size: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .modal-contenido > p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .cerrar-modal {
+        top: 8px;
+        right: 12px;
+        font-size: 1.8rem;
+    }
+
+    /* Formulario */
+    #form-mascota {
+        gap: 0.85rem;
+    }
+
+    .campo label {
+        font-size: 0.85rem;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .vista-previa {
+        width: 110px;
+        height: 110px;
+    }
+
+    .btn-guardar {
+        width: 100%;
+        padding: 0.85rem;
+    }
+
+    /* Perfil detallado */
+    .detalle-foto {
+        height: 190px;
     }
 
     .detalle-datos {
         grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .dato-mascota {
+        padding: 0.75rem;
     }
 
     .acciones-detalle {
         flex-direction: column;
+        gap: 0.7rem;
     }
+
+    .btn-editar,
+    .btn-eliminar {
+        width: 100%;
+        padding: 0.85rem;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE - CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .hero-texto h1 {
+        font-size: 1.6rem;
+    }
+
+    .navbar ul li a {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.72rem;
+    }
+
+    .resumen-mascotas {
+        gap: 0.6rem;
+    }
+
+    .card-mascotas {
+        padding: 0.8rem 0.3rem;
+    }
+
+    #todas h3,
+    #perros h3,
+    #gatos h3,
+    #otros h3 {
+        font-size: 1rem;
+    }
+
+    .foto-mascota {
+        height: 190px;
+    }
+
+    .modal-contenido {
+        padding: 1.3rem 0.9rem;
+    }
+
 }
