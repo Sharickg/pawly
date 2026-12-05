@@ -31,7 +31,7 @@
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="mascotas.html" class="active">Mis mascotas</a></li>
                 <li><a href="cuidados.html">Consejos y Cuidados</a></li>
-                <li><a href="calendario.html">Calendario</a></li>               
+                <li><a href="calendario.html">Calendario</a></li>
                 <li><a href="perfil.html">Mi perfil</a></li>
             </ul>
         </nav>
@@ -41,14 +41,154 @@
         <div class="hero-texto">
             <h1>¡Tus compañeros de aventuras!</h1>
             <p>Aquí puedes conocer, organizar y mantener toda la información de tus peluditos en un solo lugar.</p>
-            <div class="feature-icon">
-                        <i data-lucide="dog"></i>
-                        <i data-lucide="cat"></i>
-                    </div>
+        </div>
+    </section>
+
+    <!-- Resumen de mascotas -->
+    <section class="resumen-mascotas">
+
+        <div id="todas" class="card-mascotas">
+            <div class="icon-mascotas">
+                <i data-lucide="paw-print"></i>
+            </div>
+            <p class="numero" id="total-mascotas">0</p>
+            <h3>Mascotas</h3>
+        </div>
+
+        <div id="perros" class="card-mascotas">
+            <div class="icon-mascotas">
+                <i data-lucide="dog"></i>
+            </div>
+            <p class="numero" id="total-perros">0</p>
+            <h3>Perros</h3>
+        </div>
+
+        <div id="gatos" class="card-mascotas">
+            <div class="icon-mascotas">
+                <i data-lucide="cat"></i>
+            </div>
+            <p class="numero" id="total-gatos">0</p>
+            <h3>Gatos</h3>
+        </div>
+
+        <div id="otros" class="card-mascotas">
+            <div class="icon-mascotas">
+                <i data-lucide="bone"></i>
+            </div>
+            <p class="numero" id="total-otros">0</p>
+            <h3>Otros</h3>
+        </div>
+    </section>
+
+    <!-- Sección de mascotas -->
+    <section class="mis-mascotas">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Mis compañeros</h2>
+                <p>Conoce a los integrantes de tu familia.</p>
+            </div>
+
+            <button id="btn-agregar" class="btn-agregar">
+                <i data-lucide="plus"></i>
+                Agregar mascota
+            </button>
+        </div>
+
+        <div id="lista-mascotas" class="lista-mascotas"></div>
+
+        <div id="mensaje-vacio" class="mensaje-vacio">
+            <i data-lucide="paw-print"></i>
+            <h3>¡Tu familia Pawly está esperando!</h3>
+            <p>Agrega tu primera mascota para comenzar.</p>
         </div>
     </section>
 
 
+    <!-- Modal para agregar o editar mascotas -->
+    <dialog id="modal-formulario" class="modal-mascota">
+        <div class="modal-contenido">
+
+            <button type="button" class="cerrar-modal" id="cerrar-formulario">
+                &times;
+            </button>
+
+            <h2 id="titulo-formulario">Agregar mascota</h2>
+            <p>Cuéntanos un poquito sobre tu compañero.</p>
+
+            <form id="form-mascota">
+                <div class="campo">
+                    <label for="foto">Fotografía</label>
+                    <input type="file" id="foto" accept="image/*">
+                    <img id="vista-previa" class="vista-previa" alt="Vista previa de la mascota">
+                </div>
+
+                <div class="campo">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" required maxlength="40">
+                </div>
+
+                <div class="campo">
+                    <label for="especie">Especie *</label>
+                    <select id="especie" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Perro">Perro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Otro">Otro animal</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="sexo">Sexo</label>
+                    <select id="sexo">
+                        <option value="">No especificado</option>
+                        <option value="Hembra">Hembra</option>
+                        <option value="Macho">Macho</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="raza">Raza</label>
+                    <input type="text" id="raza" placeholder="Ej. Criollo">
+                </div>
+
+                <div class="campo">
+                    <label for="nacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="nacimiento">
+                </div>
+
+                <div class="campo">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" min="0" step="0.1" placeholder="Ej. 4.5">
+                </div>
+
+                <div class="campo">
+                    <label for="alimentacion">Alimentación</label>
+                    <input type="text" id="alimentacion" placeholder="Tipo de alimento">
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Características y observaciones</label>
+                    <textarea id="descripcion" rows="3" placeholder="Cuéntanos cómo es tu mascota..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-guardar">
+                    Guardar mascota
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+
+    <!-- Modal para ver el perfil completo -->
+    <dialog id="modal-detalle" class="modal-mascota">
+        <div class="modal-contenido">
+            <button type="button" class="cerrar-modal" id="cerrar-detalle">
+                &times;
+            </button>
+
+            <div id="contenido-detalle"></div>
+        </div>
+    </dialog>
 
     <footer>
         <p>&copy; 2026 Pawly. Todos los derechos reservados.</p>
@@ -60,8 +200,10 @@
             </div>
         </div>
     </footer>
+    <script src="js/mascotas.js"></script>
     <script>
         lucide.createIcons();
     </script>
 </body>
+
 </html>

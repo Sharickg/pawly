@@ -1,5 +1,4 @@
 // ELEMENTOS DEL MODAL
-
 const modal = document.getElementById('modal-consejo');
 
 const titulo = document.getElementById('modal-titulo');
@@ -10,7 +9,6 @@ const cerrar = document.getElementById('cerrar-modal');
 
 
 // ABRIR MODAL
-
 document.querySelectorAll('.btn-consejo').forEach(boton => {
 
     boton.addEventListener('click', () => {
@@ -27,9 +25,7 @@ document.querySelectorAll('.btn-consejo').forEach(boton => {
 
 });
 
-
 // CERRAR MODAL
-
 cerrar.addEventListener('click', () => {
 
     modal.close();
@@ -37,7 +33,6 @@ cerrar.addEventListener('click', () => {
 });
 
 // CERRAR MODAL AL HACER CLIC FUERA
-
 modal.addEventListener('click', (e) => {
 
     if (e.target === modal) {

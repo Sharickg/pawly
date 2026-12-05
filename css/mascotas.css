@@ -1,3 +1,4 @@
+/* Encabezado */
 .hero-mascotas{
     align-items: center;
     padding: 4rem 5%;
@@ -7,17 +8,427 @@
 .hero-texto{
     text-align: center;
     justify-content: center;
-    line-height: 60px;
 }
 
 .hero-texto h1{
     font-family: 'Fredoka', sans-serif;
     color: var(--blue-dark);
-    font-size: 3.5rem;
+    font-size: 2.5rem;
+    line-height: 50px;
 }
 
 .hero-texto p{
     font-family: 'Plus Jakarta Sans', sans-serif;
     color: var(--text-blue);
-    font-size: 1.2rem;
+    font-size: 0.95rem;
+    padding-top: 1rem;
+}
+
+/* Resumen de mascotas */
+.resumen-mascotas{
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    padding: 2rem 5%;
+}
+
+.card-mascotas{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    border-radius: var(--radius);
+}
+
+#todas, #perros, #gatos, #otros{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+#todas h3, #perros h3, #gatos h3, #otros h3{
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+}
+
+.numero{
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+#todas{
+    background-color: var(--green);
+    color: var(--text-green);
+}
+
+#perros{
+    background-color: var(--yellow);
+    color: var(--text-yellow);
+}
+
+#gatos{
+    background-color: var(--pink);
+    color: var(--text-pink);
+}
+
+#otros{
+    background-color: var(--lavender);
+    color: var(--text-purple);
+}
+
+
+/* Sección principal de mascotas */
+.mis-mascotas {
+    padding: 3rem 8% 5rem;
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.titulo-seccion h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    color: var(--blue-dark);
+}
+
+.titulo-seccion p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    margin-top: 0.4rem;
+}
+
+/* Botones */
+.btn-agregar,
+.btn-guardar,
+.btn-editar,
+.btn-eliminar {
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-agregar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--lavender);
+    color: var(--text-purple);
+}
+
+.btn-agregar:hover {
+    background-color: var(--purple-dark);
+    color: white;
+}
+
+/* Tarjetas de mascotas */
+.lista-mascotas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-mascota {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-mascota:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(70, 84, 90, 0.13);
+}
+
+.foto-mascota {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    background-color: var(--cloud);
+}
+
+.info-mascota {
+    padding: 1.2rem;
+}
+
+.info-mascota h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--text-blue);
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.info-mascota p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.etiqueta-especie {
+    display: inline-block;
+    padding: 0.35rem 0.7rem;
+    border-radius: 20px;
+    background-color: var(--blue);
+    color: var(--text-blue);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.btn-ver {
+    display: block;
+    width: 100%;
+    margin-top: 0.8rem;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--pink);
+    color: var(--text-pink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-ver:hover {
+    filter: brightness(0.96);
+}
+
+/* Mensaje cuando no hay mascotas */
+.mensaje-vacio {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text);
+}
+
+.mensaje-vacio i {
+    width: 50px;
+    height: 50px;
+    color: var(--purple-dark);
+    margin-bottom: 1rem;
+}
+
+.mensaje-vacio h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--text-purple);
+    font-size: 1.5rem;
+}
+
+.mensaje-vacio p {
+    margin-top: 0.5rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Ventanas modales */
+.modal-mascota {
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    width: min(90%, 550px);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    background-color: var(--cream);
+    color: var(--text);
+}
+
+.modal-mascota::backdrop {
+    background-color: rgba(40, 40, 50, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.modal-contenido {
+    position: relative;
+    padding: 2rem;
+}
+
+.modal-contenido h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--blue-dark);
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.modal-contenido > p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 2rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* Formulario */
+#form-mascota {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-blue);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: 2px solid var(--blue);
+    border-color: transparent;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.vista-previa {
+    display: none;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+.btn-guardar {
+    background-color: var(--green);
+    color: var(--text-green);
+    margin-top: 0.5rem;
+}
+
+.btn-guardar:hover {
+    filter: brightness(0.95);
+}
+
+/* Perfil detallado */
+.detalle-foto {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 1rem 0;
+}
+
+.detalle-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+}
+
+.dato-mascota {
+    background-color: var(--cloud);
+    padding: 0.8rem;
+    border-radius: 10px;
+}
+
+.dato-mascota strong {
+    display: block;
+    color: var(--text-blue);
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.dato-mascota span {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.acciones-detalle {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.btn-editar {
+    flex: 1;
+    background-color: var(--yellow);
+    color: var(--text-yellow);
+}
+
+.btn-eliminar {
+    flex: 1;
+    background-color: var(--pink);
+    color: var(--text-pink);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .lista-mascotas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mis-mascotas {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .lista-mascotas {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-agregar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .detalle-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-detalle {
+        flex-direction: column;
+    }
 }
