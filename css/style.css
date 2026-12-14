@@ -4,6 +4,7 @@
 @import 'home.css';
 @import 'mascotas.css';
 @import 'cuidados.css';
+@import 'calendario.css';
 * {
     padding: 0;
     margin: 0;

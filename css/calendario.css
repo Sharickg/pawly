@@ -1,0 +1,388 @@
+.calendario-page {
+    padding: 3rem 8% 5rem;
+}
+
+/* Barra superior de filtros (Categorías + Mascota) */
+.barra-filtros-calendario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.leyenda-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.badge-cat {
+    border: 2px solid transparent;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(70, 84, 90, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.badge-cat:hover {
+    transform: translateY(-2px);
+}
+
+.badge-cat.activo {
+    border-color: var(--text);
+    box-shadow: 0 4px 10px rgba(70, 84, 90, 0.14);
+}
+
+.cat-todas {
+    background-color: var(--white);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.cat-vacuna {
+    background-color: var(--green);
+    color: var(--text-green);
+}
+
+.cat-desparasitacion {
+    background-color: var(--lavender);
+    color: var(--text-purple);
+}
+
+.cat-veterinario {
+    background-color: var(--blue);
+    color: var(--text-blue);
+}
+
+.cat-higiene {
+    background-color: var(--peach);
+    color: var(--text-peach);
+}
+
+.cat-otro {
+    background-color: var(--yellow);
+    color: var(--text-yellow);
+}
+
+.select-filtro-mascota {
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    background-color: var(--white);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.select-filtro-mascota:focus {
+    outline: 2px solid var(--blue);
+    border-color: transparent;
+}
+
+/* Layout principal de 2 columnas */
+.calendario-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.8rem;
+    align-items: start;
+}
+
+.calendario-box,
+.panel-eventos {
+    background-color: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 24px rgba(70, 84, 90, 0.06);
+}
+
+/* Navegación del mes */
+.calendario-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+}
+
+.calendario-nav h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.4rem;
+    color: var(--blue-dark);
+    text-transform: capitalize;
+}
+
+.btn-nav-mes {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--cloud);
+    color: var(--text-blue);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-nav-mes:hover {
+    background-color: var(--blue);
+    transform: translateY(-1px);
+}
+
+/* Días de la semana y cuadrícula mensual */
+.dias-semana,
+.grid-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.dias-semana span {
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-blue);
+    padding-bottom: 0.5rem;
+}
+
+.dia-celda {
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(70, 84, 90, 0.07);
+    border-radius: 16px;
+    background-color: var(--cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dia-celda:hover:not(.vacio) {
+    border-color: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+.dia-celda.vacio {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+}
+
+.dia-celda.hoy {
+    background-color: var(--lavender);
+    color: var(--text-purple);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--purple-dark);
+}
+
+.dia-celda.seleccionado {
+    border: 2px solid var(--blue-dark);
+    background-color: var(--blue);
+    color: var(--text-blue);
+}
+
+/* Puntitos indicadores por categoría */
+.puntos-evento {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    min-height: 7px;
+}
+
+.punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.punto.cat-vacuna {
+    background-color: var(--text-green, #2e7d5b);
+}
+
+.punto.cat-desparasitacion {
+    background-color: var(--purple-dark, #7c5dfa);
+}
+
+.punto.cat-veterinario {
+    background-color: var(--blue-dark, #3b82c4);
+}
+
+.punto.cat-higiene {
+    background-color: var(--text-peach, #c96a3b);
+}
+
+.punto.cat-otro {
+    background-color: var(--text-yellow, #b5891b);
+}
+
+/* Panel lateral de eventos */
+.panel-eventos__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.panel-eventos__header h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.35rem;
+    color: var(--blue-dark);
+}
+
+.btn-ver-todos {
+    border: none;
+    background-color: var(--lavender);
+    color: var(--text-purple);
+    padding: 0.42rem 0.85rem;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-ver-todos:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+}
+
+.lista-eventos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.item-evento {
+    background-color: var(--white);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--purple-dark);
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 4px 12px rgba(70, 84, 90, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-evento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(70, 84, 90, 0.09);
+}
+
+.item-evento.completado {
+    opacity: 0.62;
+}
+
+.item-evento.completado h4 {
+    text-decoration: line-through;
+}
+
+.item-evento__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.item-evento h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-blue);
+}
+
+.item-evento p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+.item-evento__acciones {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+#btn-nuevo-evento{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--pink);
+    color: var(--text-pink);
+    box-shadow: 0 4px 12px rgba(70, 84, 90, 0.08);
+}
+
+.btn-mini {
+    border: none;
+    border-radius: 10px;
+    padding: 0.45rem 0.85rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-mini:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+}
+
+.btn-completar {
+    background-color: var(--green);
+    color: var(--text-green);
+}
+
+.btn-borrar-ev {
+    background-color: var(--pink);
+    color: var(--text-pink);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .calendario-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendario-page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .select-filtro-mascota {
+        width: 100%;
+    }
+
+    .calendario-box,
+    .panel-eventos {
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+
+    .dia-celda {
+        border-radius: 12px;
+        font-size: 0.82rem;
+    }
+}

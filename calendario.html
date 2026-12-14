@@ -32,13 +32,135 @@
                 <li><a href="mascotas.html">Mis mascotas</a></li>
                 <li><a href="cuidados.html">Consejos y Cuidados</a></li>
                 <li><a href="calendario.html" class="active">Calendario</a></li>
-                <li><a href="perfil.html">Mi perfil</a></li>
             </ul>
         </nav>
     </header>
 
+    <main class="calendario-page">
+        <section class="titulo-seccion">
+            <div>
+                <h2>Calendario de cuidados</h2>
+                <p>Organiza vacunas, desparasitaciones, baños y citas veterinarias.</p>
+            </div>
+            <button id="btn-nuevo-evento" class="btn-agregar">
+                <i data-lucide="calendar-plus"></i>
+                Agendar cuidado
+            </button>
+        </section>
 
-    
+        <!-- Barra de filtros (Categorías + Mascota) -->
+        <div class="barra-filtros-calendario">
+            <div class="leyenda-categorias">
+                <button type="button" class="badge-cat cat-todas activo" data-categoria="Todas">Todas</button>
+                <button type="button" class="badge-cat cat-vacuna" data-categoria="Vacuna">Vacuna</button>
+                <button type="button" class="badge-cat cat-desparasitacion"
+                    data-categoria="Desparasitación">Desparasitación</button>
+                <button type="button" class="badge-cat cat-veterinario"
+                    data-categoria="Veterinario">Veterinario</button>
+                <button type="button" class="badge-cat cat-higiene" data-categoria="Higiene">Higiene / Baño</button>
+                <button type="button" class="badge-cat cat-otro" data-categoria="Otro">Otro</button>
+            </div>
+
+            <select id="filtro-mascota" class="select-filtro-mascota" aria-label="Filtrar por mascota">
+                <option value="Todas">Todas las mascotas</option>
+            </select>
+        </div>
+
+        <section class="calendario-layout">
+            <div class="calendario-box">
+                <div class="calendario-nav">
+                    <button type="button" id="mes-anterior" class="btn-nav-mes" aria-label="Mes anterior">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <h3 id="mes-actual">Diciembre 2026</h3>
+                    <button type="button" id="mes-siguiente" class="btn-nav-mes" aria-label="Mes siguiente">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="dias-semana">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+                </div>
+
+                <div id="grid-dias" class="grid-dias"></div>
+            </div>
+
+            <aside class="panel-eventos">
+                <div class="panel-eventos__header">
+                    <h3 id="titulo-lista-eventos">Próximos cuidados</h3>
+                    <button type="button" id="btn-ver-todos" class="btn-ver-todos" hidden>
+                        Ver todos
+                    </button>
+                </div>
+
+                <div id="lista-eventos" class="lista-eventos"></div>
+
+                <div id="eventos-vacio" class="mensaje-vacio">
+                    <i data-lucide="calendar-heart"></i>
+                    <h3>Sin cuidados programados</h3>
+                    <p>Agenda una vacuna, baño o control para mantener todo al día.</p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Modal para agendar evento -->
+    <dialog id="modal-evento" class="modal-mascota">
+        <div class="modal-contenido">
+            <button type="button" class="cerrar-modal" id="cerrar-modal-evento">&times;</button>
+            <h2>Agendar cuidado</h2>
+            <p>Programa un recordatorio para tu compañero.</p>
+
+            <form id="form-evento">
+                <div class="campo">
+                    <label for="evento-titulo">Título del cuidado *</label>
+                    <input type="text" id="evento-titulo" required maxlength="50"
+                        placeholder="Ej. Refuerzo vacuna anual">
+                </div>
+
+                <div class="campo">
+                    <label for="evento-mascota">Mascota *</label>
+                    <select id="evento-mascota" required>
+                        <option value="">Selecciona una mascota</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="evento-categoria">Categoría *</label>
+                    <select id="evento-categoria" required>
+                        <option value="Vacuna">Vacuna</option>
+                        <option value="Desparasitación">Desparasitación</option>
+                        <option value="Veterinario">Veterinario</option>
+                        <option value="Higiene">Higiene / Baño</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="evento-fecha">Fecha *</label>
+                    <input type="date" id="evento-fecha" required>
+                </div>
+
+                <div class="campo">
+                    <label for="evento-hora">Hora (opcional)</label>
+                    <input type="time" id="evento-hora">
+                </div>
+
+                <div class="campo">
+                    <label for="evento-notas">Notas</label>
+                    <textarea id="evento-notas" rows="2" placeholder="Clínica, dosis, recomendaciones..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-guardar">Guardar en calendario</button>
+            </form>
+        </div>
+    </dialog>
 
     <footer>
         <p>&copy; 2026 Pawly. Todos los derechos reservados.</p>
@@ -50,8 +172,10 @@
             </div>
         </div>
     </footer>
+    <script src="js/calendario.js"></script>
     <script>
         lucide.createIcons();
     </script>
 </body>
+
 </html>

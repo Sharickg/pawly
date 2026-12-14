@@ -3,13 +3,12 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 0.9rem 5%;
-    background-color: var(--surface);
+    background-color: rgba(255, 255, 255, 0.8);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -47,6 +46,7 @@ header .imagen img:hover {
     font-size: 0.95rem;
     padding: 0.55rem 1rem;
     border-radius: 50px;
+    white-space: nowrap;
     transition: all 0.25s ease;
 }
 
@@ -60,25 +60,20 @@ header .imagen img:hover {
     color: var(--purple-dark);
 }
 
-.navbar ul li a:hover {
-    background-color: var(--peach);
-    color: var(--peach-dark);
-}
-
-
 .navbar ul li a.active:hover {
     background-color: var(--purple-dark);
     color: var(--white);
 }
 
-/* RESPONSIVE */
 
-/* Tablets */
+/* RESPONSIVE*/
+
+/* TABLETS */
+
 @media (max-width: 900px) {
 
     header {
-        padding: 0.9rem 3%;
-        flex-wrap: wrap;
+        padding: 0.8rem 3%;
         gap: 0.8rem;
     }
 
@@ -88,51 +83,101 @@ header .imagen img:hover {
 
     .navbar {
         flex: 1;
+        min-width: 0;
     }
 
     .navbar ul {
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 0.2rem;
-    }
-
-    .navbar ul li a {
-        font-size: 0.85rem;
-        padding: 0.45rem 0.7rem;
-    }
-
-}
-
-/* Celulares */
-@media (max-width: 600px) {
-
-    header {
-        flex-direction: column;
-        padding: 0.8rem 4%;
-        gap: 0.5rem;
-    }
-
-    header .imagen img {
-        height: 38px;
-    }
-
-    .navbar {
-        width: 100%;
-    }
-
-    .navbar ul {
-        justify-content: center;
-        gap: 0.25rem;
+        flex-wrap: nowrap;
+        gap: 0.15rem;
     }
 
     .navbar ul li a {
         font-size: 0.78rem;
-        padding: 0.4rem 0.65rem;
+        padding: 0.45rem 0.6rem;
+    }
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6rem 2%;
+        gap: 0.4rem;
     }
 
-    .navbar ul li:last-child a {
-        margin-left: 0;
-        padding: 0.4rem 0.8rem;
+    /* Logo centrado arriba */
+
+    header .imagen {
+        justify-content: center;
+    }
+
+    header .imagen img {
+        height: 34px;
+    }
+
+    /* Menú horizontal */
+
+    .navbar {
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 0.1rem;
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .navbar ul li {
+        flex-shrink: 0;
+    }
+
+    .navbar ul li a {
+        font-size: 0.68rem;
+        padding: 0.4rem 0.45rem;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* CELULARES MUY PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    header {
+        padding: 0.5rem 1%;
+        gap: 0.3rem;
+    }
+
+    header .imagen img {
+        height: 30px;
+    }
+
+    .navbar ul {
+        justify-content: flex-start;
+    }
+
+    .navbar ul li a {
+        font-size: 0.65rem;
+        padding: 0.4rem 0.4rem;
     }
 
 }

@@ -1,26 +1,30 @@
 /* Encabezado */
 .hero-mascotas{
     align-items: center;
-    padding: 4rem 5%;
+    padding: 10rem 5%;
     color: var(--text);
+    background-image: url('/img/fondo2.png');
+    background-size: cover;
+    background-position: center;
 }
 
 .hero-texto{
-    text-align: center;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    text-shadow: 0 2px 10px rgba(20, 32, 46, 0.55);
 }
 
 .hero-texto h1{
     font-family: 'Fredoka', sans-serif;
-    color: var(--blue-dark);
-    font-size: 2.5rem;
+    color: var(--white);
+    font-size: 3.5rem;
     line-height: 50px;
 }
 
 .hero-texto p{
     font-family: 'Plus Jakarta Sans', sans-serif;
-    color: var(--text-blue);
-    font-size: 0.95rem;
+    color: var(--white);
+    font-size: 1rem;
     padding-top: 1rem;
 }
 
@@ -94,6 +98,9 @@
     justify-content: space-between;
     gap: 1rem;
     margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    margin-bottom: 2.2rem;
+    border-bottom: 1.5px solid rgba(70, 84, 90, 0.12);
 }
 
 .titulo-seccion h2 {
@@ -126,13 +133,16 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: var(--lavender);
-    color: var(--text-purple);
+    background-color: var(--peach);
+    color: var(--text-peach);
+    box-shadow: 0 4px 12px rgba(70, 84, 90, 0.08);
 }
 
 .btn-agregar:hover {
-    background-color: var(--purple-dark);
+    background-color: var(--peach-dark);
     color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(70, 84, 90, 0.14);
 }
 
 /* Tarjetas de mascotas */
@@ -214,15 +224,22 @@
 /* Mensaje cuando no hay mascotas */
 .mensaje-vacio {
     text-align: center;
-    padding: 3rem 1rem;
-    color: var(--text);
+    max-width: 680px;
+    margin: 1rem auto 0;
+    padding: 3rem 2rem;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
 }
 
 .mensaje-vacio i {
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
+    padding: 10px;
+    border-radius: 50%;
+    background-color: var(--lavender);
     color: var(--purple-dark);
-    margin-bottom: 1rem;
 }
 
 .mensaje-vacio h3 {
@@ -398,9 +415,7 @@
 }
 
 
-/* ========================================
-   RESPONSIVE - TABLETS Y PANTALLAS MEDIANAS
-======================================== */
+/* RESPONSIVE - TABLETS Y PANTALLAS MEDIANAS */
 
 @media (max-width: 900px) {
 
@@ -493,9 +508,7 @@
 }
 
 
-/* ========================================
-   RESPONSIVE - CELULARES
-======================================== */
+/* RESPONSIVE - CELULARES */
 
 @media (max-width: 600px) {
     /* Hero */
@@ -688,9 +701,7 @@
 }
 
 
-/* ========================================
-   RESPONSIVE - CELULARES PEQUEÑOS
-======================================== */
+/* RESPONSIVE - CELULARES PEQUEÑOS */
 
 @media (max-width: 380px) {
 
